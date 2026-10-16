@@ -135,6 +135,12 @@ if cfg.ACSparams['include'] == True:
             
 
 sim.runSim()                      			# run parallel Neuron simulation  
+
+if cfg.ACSparams['include']:                # if delivering stimulation, clears vectors after delivery to reduce memory requirements
+    for cell in sim.net.cells:
+        cell.__dict__.pop('t_ext', None)
+        cell.__dict__.pop('v_ext', None)
+        
 sim.gatherData()                  			# gather spiking data and cell info from each node
 sim.saveData()                    			# save params, cell info and sim output to file (pickle,mat,txt,etc)#
 sim.analysis.plotData()         			# plot spike raster etc
