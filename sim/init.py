@@ -136,7 +136,7 @@ if cfg.ACSparams['include'] == True:
 
 sim.runSim()                      			# run parallel Neuron simulation  
 
-if cfg.ACSparams['include']:                # if delivering stimulation, clears vectors after delivery to reduce memory requirements
+if cfg.ACSparams['include'] == True:                # if delivering stimulation, clears vectors after delivery to reduce memory requirements
     for cell in sim.net.cells:
         cell.__dict__.pop('t_ext', None)
         cell.__dict__.pop('v_ext', None)
