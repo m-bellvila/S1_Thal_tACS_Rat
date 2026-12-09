@@ -200,10 +200,11 @@ for cellName in cfg.S1cells:
 # #------------------------------------------------------------------------------
 # #  extracellular mechs
 # #------------------------------------------------------------------------------
-for celltyp in netParams.cellParams.keys():
-    label = []
-    for secname in netParams.cellParams[celltyp]['secs'].keys():
-        netParams.cellParams[celltyp]['secs'][secname]['mechs']['extracellular'] = {}
+if cfg.ACSparams['include'] == True:
+    for celltyp in netParams.cellParams.keys():
+        label = []
+        for secname in netParams.cellParams[celltyp]['secs'].keys():
+            netParams.cellParams[celltyp]['secs'][secname]['mechs']['extracellular'] = {}
 
 #------------------------------------------------------------------------------
 # load data from S1 conn pre-processing file 
